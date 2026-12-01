@@ -38,7 +38,8 @@ int main() {
     printf("  copy engines          %d\n", p.asyncEngineCount);
     printf("  peak bandwidth        %.0f GB/s (theoretical)\n", peak_gbs);
     printf("  peak FP32             %.02f TFLOPs\n", peak_fp32);
-    printf("  ridge point           %.02f FLOP/Byte", peak_fp32 / peak_gbs);
+    printf("  ridge point           %.02f FLOP/Byte",
+           (peak_fp32 * 1e3) / peak_gbs);
   }
 
   CUDA_CHECK_LAUNCH();
