@@ -1,5 +1,6 @@
 // Module 0 · Print the numbers of every CUDA device. See course/m00-setup.md.
 
+#include "../common/cuda_check.cuh"
 #include <cstdio>
 #include <cuda_runtime.h>
 
@@ -16,8 +17,11 @@ int main() {
     cudaDeviceGetAttribute(&mem_clock_khz, cudaDevAttrMemoryClockRate, dev);
     cudaDeviceGetAttribute(&bus_width_bits, cudaDevAttrGlobalMemoryBusWidth,
                            dev);
+    int clock_rate = 0;
+    cudaDeviceGetAttribute(&clock_rate, cudaDevAttrClockRate, dev);
     // GDDR/HBM move data twice per clock, hence the factor of 2.
     double peak_gbs = 2.0 * mem_clock_khz * 1e3 * (bus_width_bits / 8) / 1e9;
+    double peak_fp32 = 2.0 * clock_rate * p.multiProcessorCount * 64 / 1e9;
 
     printf("Device %d: %s\n", dev, p.name);
     printf("  compute capability    %d.%d\n", p.major, p.minor);
@@ -33,7 +37,9 @@ int main() {
     printf("  global memory         %.1f GB\n", p.totalGlobalMem / 1e9);
     printf("  copy engines          %d\n", p.asyncEngineCount);
     printf("  peak bandwidth        %.0f GB/s (theoretical)\n", peak_gbs);
-    printf("  peak FP32             %.0f TFLOPs\n",
-           mem_clock_khz * p.multiProcessorCount * 64 * 2);
+    printf("  peak FP32             %.02f TFLOPs\n", peak_fp32);
+    printf("  ridge point           %.02f FLOP/Byte", peak_fp32 / peak_gbs);
   }
+
+  CUDA_CHECK_LAUNCH();
 }
