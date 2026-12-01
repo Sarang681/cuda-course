@@ -10,7 +10,7 @@ Start with `00-overview.md` for the study loop, house rules, GPU options and res
 
 Tick each module off when you can answer all of its check-yourself questions without looking.
 
-- [ ] [Module 0 · Setup](m00-setup.md): get a GPU, query its numbers
+- [x] [Module 0 · Setup](m00-setup.md): get a GPU, query its numbers
 - [ ] [Module 1 · C++ for CUDA](m01-cpp.md): pointers, memory, RAII, templates
 - [ ] [Module 2 · How a GPU works](m02-gpu-hardware.md): SMs, warps, latency hiding, roofline
 - [ ] [Module 3 · First kernels](m03-first-kernels.md): kernels, indexing, error checking
