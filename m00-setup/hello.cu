@@ -7,7 +7,5 @@ __global__ void hello() {
 
 int main() {
   hello<<<2, 4>>>();
-  cudaDeviceSynchronize();
-  CUDA_CHECK_LAUNCH(); // wait for the kernel, which also
-                       // flushes its printf output
+  CUDA_CHECK_LAUNCH();
 }
