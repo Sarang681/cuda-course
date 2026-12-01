@@ -1,0 +1,10 @@
+# Compiled programs have no extension: ignore everything in module folders except files with one.
+/m*/*
+!/m*/*.*
+*.o
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+*.qdrep
+__pycache__/
+.ipynb_checkpoints/
